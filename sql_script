@@ -1,0 +1,140 @@
+create database call_center;
+use call_center;
+
+truncate table employees;
+
+create table employees (
+    employee_id int primary key auto_increment,
+    full_name varchar(100),
+    role varchar(50),
+    hire_date date
+);
+drop table calls;
+create table calls (
+    call_id int primary key auto_increment,
+    employee_id int,
+    call_time datetime,
+    phone varchar(13),
+    direction varchar(50),
+    status enum('missed', 'dropped', 'cancelled', 'completed', 'in progress')
+);
+
+INSERT INTO employees (full_name, role, hire_date) VALUES
+   ('James Smith', 'Bilingual Support Agent', '2022-03-15'),
+   ('Maria Garcia', 'Customer Service Representative', '2023-01-10'),
+   ('Robert Johnson', 'Technical Support Specialist', '2021-11-20'),
+   ('Linda Williams', 'Call Center Supervisor', '2022-08-01'),
+   ('Michael Brown', 'Inbound Sales Agent', '2023-03-12'),
+   ('Elizabeth Jones', 'Quality Assurance Analyst', '2024-02-14'),
+   ('David Miller', 'Tier 2 Support Lead', '2022-06-30'),
+   ('Jennifer Davis', 'Training Coordinator', '2021-09-05'),
+   ('Richard Rodriguez', 'Outbound Sales Specialist', '2022-12-19'),
+   ('Patricia Martinez', 'Customer Service Representative', '2024-03-01'),
+   ('Thomas Hernandez', 'Bilingual Support Agent', '2023-05-22'),
+   ('Susan Lopez', 'Workforce Management Analyst', '2022-07-14'),
+   ('Christopher Gonzalez', 'Escalations Specialist', '2021-10-30'),
+   ('Dorothy Wilson', 'Customer Service Representative', '2023-11-05'),
+   ('Daniel Anderson', 'Operations Manager', '2020-04-18'),
+   ('Barbara Thomas', 'Customer Service Representative', '2022-01-25'),
+   ('Matthew Taylor', 'Technical Support Specialist', '2023-09-12'),
+   ('Mary Moore', 'Inbound Sales Agent', '2021-05-19'),
+   ('Donald Jackson', 'Call Center Supervisor', '2022-10-02'),
+   ('Alice Martin', 'Bilingual Support Agent', '2024-01-15'),
+   ('George Lee', 'Customer Service Representative', '2021-08-22'),
+   ('Nancy Perez', 'HR Business Partner', '2022-04-05'),
+   ('Kenneth Thompson', 'Technical Support Specialist', '2023-06-18'),
+   ('Margaret White', 'Quality Assurance Analyst', '2021-12-12'),
+   ('Steven Harris', 'Inbound Sales Agent', '2022-09-29'),
+   ('Karen Sanchez', 'Call Center Supervisor', '2023-07-04'),
+   ('Edward Clark', 'Customer Service Representative', '2021-03-11'),
+   ('Betty Ramirez', 'Project Coordinator', '2022-11-14'),
+   ('Ronald Lewis', 'Tier 2 Support Lead', '2020-08-20'),
+   ('Helen Robinson', 'Bilingual Support Agent', '2023-02-28'),
+   ('Anthony Walker', 'Customer Service Representative', '2024-01-05'),
+   ('Sandra Young', 'Quality Assurance Analyst', '2021-06-15'),
+   ('Kevin Allen', 'Inbound Sales Agent', '2022-05-10'),
+   ('Donna King', 'Customer Service Representative', '2023-10-18'),
+   ('Jason Wright', 'Technical Support Specialist', '2021-02-22'),
+   ('Carol Scott', 'Bilingual Support Agent', '2022-12-01'),
+   ('Jeffery Nguyen', 'Outbound Sales Specialist', '2023-04-14'),
+   ('Ruth Hill', 'Customer Service Representative', '2021-11-30'),
+   ('Gary Flores', 'Call Center Supervisor', '2022-07-08'),
+   ('Michelle Green', 'Customer Retention Specialist', '2023-08-25'),
+   ('Nicholas Adams', 'Bilingual Support Agent', '2021-01-19'),
+   ('Laura Nelson', 'Customer Service Representative', '2022-03-03'),
+   ('Eric Baker', 'Inbound Sales Agent', '2023-11-11'),
+   ('Sarah Hall', 'Technical Support Specialist', '2024-02-01'),
+   ('Stephen Rivera', 'Customer Service Representative', '2021-05-25'),
+   ('Kimberly Campbell', 'Bilingual Support Agent', '2022-09-14'),
+   ('Larry Mitchell', 'Quality Assurance Analyst', '2023-06-01'),
+   ('Emily Carter', 'Customer Service Representative', '2021-10-12'),
+   ('Justin Roberts', 'Call Center Supervisor', '2022-12-28'),
+   ('Deborah Gomez', 'Technical Support Specialist', '2023-01-05');;
+
+
+INSERT INTO calls (employee_id, call_time, phone, direction, status) VALUES
+-- 13:00 - 14:00
+(5, '2026-03-13 13:05:22', '+380670000001', 'inbound', 'completed'),
+(12, '2026-03-13 13:15:45', '+380670000002', 'outbound', 'missed'),
+(1, '2026-03-13 13:22:10', '+380670000003', 'inbound', 'completed'),
+(33, '2026-03-13 13:45:30', '+380670000004', 'outbound', 'completed'),
+(45, '2026-03-13 13:58:12', '+380670000005', 'inbound', 'dropped'),
+
+-- 14:00 - 15:00
+(2, '2026-03-13 14:02:15', '+380930000006', 'inbound', 'completed'),
+(8, '2026-03-13 14:10:55', '+380930000007', 'outbound', 'missed'),
+(14, '2026-03-13 14:18:30', '+380930000008', 'inbound', 'completed'),
+(25, '2026-03-13 14:25:40', '+380930000009', 'outbound', 'completed'),
+(40, '2026-03-13 14:35:12', '+380930000010', 'inbound', 'in progress'),
+(50, '2026-03-13 14:48:22', '+380930000011', 'outbound', 'completed'),
+(7, '2026-03-13 14:55:05', '+380930000012', 'inbound', 'completed'),
+
+-- 15:00 - 16:00
+(3, '2026-03-13 15:04:10', '+380500000013', 'inbound', 'completed'),
+(18, '2026-03-13 15:12:45', '+380500000014', 'outbound', 'missed'),
+(22, '2026-03-13 15:20:33', '+380500000015', 'inbound', 'completed'),
+(31, '2026-03-13 15:30:15', '+380500000016', 'outbound', 'cancelled'),
+(44, '2026-03-13 15:42:00', '+380500000017', 'inbound', 'completed'),
+(9, '2026-03-13 15:55:50', '+380500000018', 'outbound', 'completed'),
+
+-- 16:00 - 17:00
+(11, '2026-03-13 16:05:10', '+380630000019', 'inbound', 'completed'),
+(21, '2026-03-13 16:15:20', '+380630000020', 'outbound', 'missed'),
+(35, '2026-03-13 16:22:45', '+380630000021', 'inbound', 'completed'),
+(42, '2026-03-13 16:30:00', '+380630000022', 'outbound', 'completed'),
+(48, '2026-03-13 16:45:12', '+380630000023', 'inbound', 'dropped'),
+(4, '2026-03-13 16:55:30', '+380630000024', 'outbound', 'completed'),
+(10, '2026-03-13 16:59:15', '+380630000025', 'inbound', 'completed'),
+
+-- 17:00 - 18:00
+(6, '2026-03-13 17:05:00', '+380970000026', 'inbound', 'completed'),
+(13, '2026-03-13 17:12:30', '+380970000027', 'outbound', 'missed'),
+(19, '2026-03-13 17:20:45', '+380970000028', 'inbound', 'completed'),
+(27, '2026-03-13 17:35:10', '+380970000029', 'outbound', 'completed'),
+(38, '2026-03-13 17:42:20', '+380970000030', 'inbound', 'dropped'),
+(49, '2026-03-13 17:55:00', '+380970000031', 'outbound', 'completed'),
+
+-- 18:00 - 19:00
+(1, '2026-03-13 18:02:10', '+380670000032', 'inbound', 'completed'),
+(5, '2026-03-13 18:10:55', '+380670000033', 'outbound', 'completed'),
+(15, '2026-03-13 18:15:30', '+380670000034', 'inbound', 'in progress'),
+(2, '2026-03-13 18:22:45', '+380670000035', 'outbound', 'completed'),
+(20, '2026-03-13 18:30:00', '+380670000036', 'inbound', 'completed'),
+(3, '2026-03-13 18:35:15', '+380670000037', 'outbound', 'completed'),
+(12, '2026-03-13 18:40:20', '+380670000038', 'inbound', 'completed'),
+(29, '2026-03-13 18:52:10', '+380670000039', 'outbound', 'dropped'),
+(31, '2026-03-13 18:59:55', '+380670000040', 'inbound', 'completed'),
+
+-- 19:00 - 20:00
+(4, '2026-03-13 19:05:00', '+380930000041', 'inbound', 'completed'),
+(16, '2026-03-13 19:12:30', '+380930000042', 'outbound', 'missed'),
+(23, '2026-03-13 19:20:45', '+380930000043', 'inbound', 'completed'),
+(39, '2026-03-13 19:25:00', '+380930000044', 'outbound', 'completed'),
+(41, '2026-03-13 19:35:10', '+380930000045', 'inbound', 'dropped'),
+(1, '2026-03-13 19:42:20', '+380930000046', 'outbound', 'completed'),
+(8, '2026-03-13 19:45:00', '+380930000047', 'inbound', 'completed'),
+(14, '2026-03-13 19:55:15', '+380930000048', 'outbound', 'cancelled'),
+(22, '2026-03-13 19:58:30', '+380930000049', 'inbound', 'completed'),
+(5, '2026-03-13 19:59:45', '+380930000050', 'outbound', 'completed');
+select * from calls;
+truncate table calls;
